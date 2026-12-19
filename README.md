@@ -54,6 +54,8 @@ earthdive/
 │   ├── demo.gif                  # Live recorded voice workflow
 │   ├── earthdive.ico             # Windows app icon
 │   └── earthdive.png             # App emblem
+├── scripts/
+│   └── ensure-electron.js        # Fallback runtime extractor for Node 24+
 ├── src/
 │   ├── helper/
 │   │   ├── launcher.cs           # Optional native launcher source

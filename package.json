@@ -6,7 +6,8 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron . --enable-logging",
-    "check": "node --check src/main/main.js && node --check src/main/config.js && node --check src/main/uia-bridge.js && node --check src/main/brain.js && node --check src/main/grid-overlay.js && node --check src/main/deepgram-stt.js && node --check src/main/deepgram-tts.js && node --check src/preload/preload.js && node --check src/preload/overlay-preload.js && node --check src/renderer/app.js && node --check src/renderer/overlay.js && node --check src/renderer/audio-processor.js"
+    "postinstall": "node scripts/ensure-electron.js",
+    "check": "node --check scripts/ensure-electron.js && node --check src/main/main.js && node --check src/main/config.js && node --check src/main/uia-bridge.js && node --check src/main/brain.js && node --check src/main/grid-overlay.js && node --check src/main/deepgram-stt.js && node --check src/main/deepgram-tts.js && node --check src/preload/preload.js && node --check src/preload/overlay-preload.js && node --check src/renderer/app.js && node --check src/renderer/overlay.js && node --check src/renderer/audio-processor.js"
   },
   "keywords": [
     "electron",
