@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' data: blob:; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EarthDive</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <section id="island" class="island" data-mode="idle" aria-live="polite">
+        <div class="island-bar">
+          <!-- Animated Earth Orb (click when minimized to expand) -->
+          <button id="orb-btn" class="orb-btn" type="button" title="EarthDive">
+            <span class="orb-ripple"></span>
+            <span class="earth-orb" aria-hidden="true">
+              <span class="earth-surface"></span>
+              <span class="earth-atmosphere"></span>
+            </span>
+            <span id="mini-live-dot" class="mini-live-dot" hidden></span>
+          </button>
+
+          <!-- Brand / Live Waveform / Action Status -->
+          <div class="center-slot">
+            <span id="brand-name" class="brand-name">EarthDive</span>
+
+            <div id="waveform" class="waveform" aria-hidden="true" hidden>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+
+            <span id="step-label" class="step-label" hidden></span>
+          </div>
+
+          <!-- Minimal Hardware-Style Controls -->
+          <div class="controls">
+            <button id="mic-btn" class="ctrl-btn mic-btn" type="button" title="Start / Stop Listening (Ctrl+Space)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+              <span id="mic-dot" class="live-dot" hidden></span>
+            </button>
+
+            <button id="stop-btn" class="ctrl-btn stop-btn" type="button" title="Stop Action (Esc)" hidden>
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6.5" y="6.5" width="11" height="11" rx="2" />
+              </svg>
+            </button>
+
+            <button id="min-btn" class="ctrl-btn" type="button" title="Minimize to Orb">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="12" x2="18" y2="12" />
+              </svg>
+            </button>
+
+            <button
+              id="settings-btn"
+              class="ctrl-btn"
+              type="button"
+              popovertarget="settings-popover"
+              aria-label="Settings"
+              title="Microphone & Settings"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+              </svg>
+            </button>
+
+            <button id="close-app-btn" class="ctrl-btn close-app-btn" type="button" aria-label="Close EarthDive" title="Close EarthDive">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="7" y1="7" x2="17" y2="17" />
+                <line x1="17" y1="7" x2="7" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Content Area -->
+        <div id="island-body" class="island-body" aria-hidden="true">
+          <div class="island-body-inner">
+            <p id="user-text" class="user-text" hidden></p>
+
+            <div id="ai-row" class="ai-row" hidden>
+              <span class="ai-accent" aria-hidden="true"></span>
+              <p id="ai-text" class="ai-text"></p>
+            </div>
+
+            <div id="confirm-bar" class="confirm-bar" hidden>
+              <span class="confirm-note">Confirm this action?</span>
+              <div class="confirm-actions">
+                <button id="confirm-yes" class="confirm-btn yes" type="button">Confirm</button>
+                <button id="confirm-no" class="confirm-btn no" type="button">Cancel</button>
+              </div>
+            </div>
+
+            <div id="queue-row" class="queue-row" hidden>
+              <span class="queue-label">Up next</span>
+              <div id="queue-pills" class="queue-pills"></div>
+            </div>
+
+            <p id="error-text" class="error-text" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings & Microphone Popover -->
+      <div id="settings-popover" class="settings-popover" popover>
+        <div class="popover-header">
+          <h2>Settings</h2>
+          <button
+            type="button"
+            class="close-btn"
+            popovertarget="settings-popover"
+            popovertargetaction="hide"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="settings-form" class="settings-form">
+          <div class="field">
+            <div class="field-top">
+              <label for="mic-select">Microphone</label>
+              <button id="refresh-mics-btn" type="button" class="text-btn">Refresh</button>
+            </div>
+            <select id="mic-select">
+              <option value="">System Default Microphone</option>
+            </select>
+            <div class="mic-meter-wrap" title="Live microphone input level">
+              <div id="mic-meter-fill" class="mic-meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="stt-language">Voice Language</label>
+            <select id="stt-language">
+              <option value="multi">Auto — English + Urdu + Hindi (Recommended)</option>
+              <option value="en">English Only</option>
+              <option value="hi">Hindi / Urdu</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="vision-mode">Screen Vision (Canva, Photoshop, CapCut, AE)</label>
+            <select id="vision-mode">
+              <option value="off">Off — Pure UI Coordinates (Fastest, Zero Screenshots)</option>
+              <option value="auto">Smart Hybrid (Only for Canva, PS, CapCut, AE)</option>
+              <option value="always">Always On (Full Vision)</option>
+            </select>
+          </div>
+
+          <div class="toggle-row">
+            <label for="tts-enabled">Speak Responses</label>
+            <label class="switch">
+              <input id="tts-enabled" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="tts-model">Voice</label>
+            <select id="tts-model">
+              <option value="aura-asteria-en">Aura Asteria</option>
+              <option value="aura-2-thalia-en">Aura-2 Thalia</option>
+              <option value="aura-luna-en">Aura Luna</option>
+              <option value="aura-orion-en">Aura Orion</option>
+            </select>
+          </div>
+
+          <div class="section-label">AI Brain &amp; Models</div>
+
+          <div class="toggle-row">
+            <label for="auto-switch-models">Auto-Switch on Rate Limit</label>
+            <label class="switch">
+              <input id="auto-switch-models" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="selected-model">Primary Model</label>
+            <select id="selected-model">
+              <optgroup label="Groq (Ultra-Fast)">
+                <option value="groq:qwen/qwen3.8-27b">Groq · Qwen 3.8 27B (Vision + Fast)</option>
+                <option value="groq:openai/gpt-oss-120b">Groq · GPT-OSS 120B (Smartest)</option>
+                <option value="groq:openai/gpt-oss-20b">Groq · GPT-OSS 20B (Fastest)</option>
+                <option value="groq:llama-3.3-70b-versatile">Groq · Llama 3.3 70B Versatile</option>
+              </optgroup>
+              <optgroup label="Google Gemini">
+                <option value="gemini:gemini-2.5-flash">Gemini · 2.5 Flash (Vision + Fast)</option>
+                <option value="gemini:gemini-2.0-flash">Gemini · 2.0 Flash (Vision)</option>
+                <option value="gemini:gemini-2.5-pro">Gemini · 2.5 Pro (Deep Reasoning)</option>
+              </optgroup>
+              <optgroup label="OpenAI">
+                <option value="openai:gpt-4o-mini">OpenAI · GPT-4o Mini (Vision + Fast)</option>
+                <option value="openai:gpt-4.1-mini">OpenAI · GPT-4.1 Mini (Vision)</option>
+                <option value="openai:gpt-4o">OpenAI · GPT-4o (Vision)</option>
+                <option value="openai:gpt-4.1">OpenAI · GPT-4.1 (Vision)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="section-label">API Keys (Stored Locally)</div>
+
+          <div class="field">
+            <label for="groq-key">Groq API Key</label>
+            <input id="groq-key" type="password" autocomplete="off" placeholder="gsk_..." />
+          </div>
+
+          <div class="field">
+            <label for="openai-key">OpenAI API Key</label>
+            <input id="openai-key" type="password" autocomplete="off" placeholder="sk-..." />
+          </div>
+
+          <div class="field">
+            <label for="gemini-key">Google Gemini API Key</label>
+            <input id="gemini-key" type="password" autocomplete="off" placeholder="AIza..." />
+          </div>
+
+          <div class="field">
+            <label for="deepgram-key">Deepgram API Key (Voice STT &amp; TTS)</label>
+            <input id="deepgram-key" type="password" autocomplete="off" placeholder="Deepgram API key" />
+          </div>
+
+          <div class="settings-footer">
+            <div class="footer-left">
+              <button id="tray-btn" type="button" class="subtle-link">Hide to Tray</button>
+              <span class="sep">&middot;</span>
+              <button id="quit-btn" type="button" class="danger-link">Quit</button>
+            </div>
+            <div class="settings-actions">
+              <span id="save-status" class="save-status"></span>
+              <button type="submit" class="save-btn">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

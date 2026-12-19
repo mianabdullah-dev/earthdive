@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self';"
+    />
+    <title>EarthDiveOverlay</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <div id="overlay-root" class="overlay-root">
+      <div id="target-box" class="target-box" hidden>
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <div id="target-tag" class="target-tag"></div>
+      </div>
+      <div id="ripple-layer" class="ripple-layer"></div>
+    </div>
+    <script src="overlay.js"></script>
+  </body>
+</html>
